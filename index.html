@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>家族の物語 | Kisah Keluarga</title>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Zen Maru Gothic", sans-serif;
+            color: #3d2b2b;
+
+            background:
+                linear-gradient(
+                    rgba(255, 250, 247, 0.94),
+                    rgba(255, 247, 242, 0.97)
+                ),
+                url("https://www.transparenttextures.com/patterns/japanese-wave.png");
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+           COLOR
+        ===================================================== */
+
+        :root {
+            --cream: #fff8f2;
+            --pink: #e8a8ad;
+            --pink-light: #f8dfe1;
+            --red: #9b3d45;
+            --red-dark: #6f2930;
+            --brown: #4a3030;
+            --gold: #c69b55;
+            --gray: #806c6c;
+            --white: #ffffff;
+
+            --shadow:
+                0 15px 35px rgba(91, 46, 46, 0.12);
+        }
+
+
+        /* =====================================================
+           SAKURA
+        ===================================================== */
+
+        .sakura {
+            position: fixed;
+            top: -30px;
+            z-index: 100;
+            pointer-events: none;
+            color: #e8a8ad;
+            font-size: 18px;
+            animation: fall linear infinite;
+            opacity: 0.75;
+        }
+
+        @keyframes fall {
+
+            0% {
+                transform:
+                    translateY(-30px)
+                    rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform:
+                    translateY(110vh)
+                    rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 72px;
+
+            z-index: 99;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 7%;
+
+            background:
+                rgba(255, 248, 242, 0.90);
+
+            backdrop-filter: blur(12px);
+
+            border-bottom:
+                1px solid rgba(155, 61, 69, 0.1);
+
+            transition: 0.3s;
+        }
+
+        .logo {
+            font-family: "Noto Serif JP", serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: var(--red);
+        }
+
+        .logo small {
+            display: block;
+
+            font-family:
+                "Zen Maru Gothic",
+                sans-serif;
+
+            font-size: 9px;
+
+            letter-spacing: 3px;
+
+            color: #806464;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--brown);
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--red);
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            min-height: 100vh;
+
+            padding:
+                150px 7% 90px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            animation: fadeUp 1.2s ease;
+        }
+
+        .hero-small {
+            color: var(--red);
+
+            letter-spacing: 6px;
+
+            font-size: 14px;
+
+            margin-bottom: 5px;
+        }
+
+        .romaji {
+            font-size: 13px;
+            color: #9a7c7c;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .indonesia {
+            color: #806c6c;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .hero h1 {
+            font-family: "Noto Serif JP", serif;
+
+            font-size:
+                clamp(48px, 8vw, 90px);
+
+            font-weight: 900;
+
+            line-height: 1.2;
+
+            color: var(--red-dark);
+
+            margin-top: 20px;
+        }
+
+        .hero h1::after {
+            content: "";
+
+            display: block;
+
+            width: 100px;
+            height: 2px;
+
+            background: var(--gold);
+
+            margin: 25px auto;
+        }
+
+        .hero-description {
+            max-width: 650px;
+
+            margin: auto;
+
+            line-height: 2;
+
+            color: #715858;
+
+            font-size: 15px;
+        }
+
+        .hero-button {
+            display: inline-block;
+
+            margin-top: 35px;
+
+            padding:
+                14px 32px;
+
+            background: var(--red);
+
+            color: white;
+
+            border-radius: 50px;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 8px 20px
+                rgba(155, 61, 69, 0.25);
+        }
+
+        .hero-button:hover {
+            transform: translateY(-4px);
+
+            background: var(--red-dark);
+        }
+
+        .sun {
+            position: absolute;
+
+            width: 430px;
+            height: 430px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(232, 168, 173, 0.13);
+
+            top: 50%;
+            left: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            z-index: -1;
+        }
+
+
+        /* =====================================================
+           GENERAL SECTION
+        ===================================================== */
+
+        section {
+            padding: 100px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title .jp {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            color: var(--red);
+
+            font-size: 38px;
+
+            font-weight: 700;
+        }
+
+        .section-title .id {
+            color: #806c6c;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+
+        /* =====================================================
+           ABOUT
+        ===================================================== */
+
+        .intro {
+            background: #fffdfb;
+        }
+
+        .intro-box {
+            max-width: 850px;
+
+            margin: auto;
+
+            text-align: center;
+
+            line-height: 2;
+
+            color: #685353;
+        }
+
+        .kanji {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            font-size: 75px;
+
+            color: var(--pink);
+        }
+
+        .intro-box .meaning {
+            color: var(--red);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .intro-box .japanese {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            font-size: 17px;
+
+            color: #554141;
+        }
+
+        .intro-box .translation {
+            color: #806c6c;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+
+        /* =====================================================
+           FAMILY TREE
+        ===================================================== */
+
+        .family-tree {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .generation {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 35px;
+
+            position: relative;
+
+            margin-bottom: 90px;
+        }
+
+        .generation-label {
+            position: absolute;
+
+            top: -58px;
+
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            text-align: center;
+
+            white-space: nowrap;
+        }
+
+        .generation-label .jp {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            color: var(--red);
+
+            font-size: 17px;
+        }
+
+        .generation-label .id {
+            color: #806c6c;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .generation.parents::before {
+            content: "";
+
+            position: absolute;
+
+            top: 100%;
+
+            left: 50%;
+
+            width: 2px;
+
+            height: 45px;
+
+            background: var(--pink);
+        }
+
+        .children-generation {
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .children-generation::before {
+            content: "";
+
+            position: absolute;
+
+            top: -25px;
+
+            left: 16%;
+            right: 16%;
+
+            height: 2px;
+
+            background: var(--pink);
+        }
+
+
+        /* =====================================================
+           FAMILY CARD
+        ===================================================== */
+
+        .family-card {
+            width: 255px;
+
+            padding:
+                30px 20px;
+
+            text-align: center;
+
+            background:
+                rgba(255, 255, 255, 0.96);
+
+            border:
+                1px solid
+                rgba(155, 61, 69, 0.1);
+
+            border-radius: 20px;
+
+            box-shadow: var(--shadow);
+
+            transition: 0.4s ease;
+        }
+
+        .family-card:hover {
+            transform:
+                translateY(-10px);
+
+            box-shadow:
+                0 20px 40px
+                rgba(91, 46, 46, 0.18);
+        }
+
+        .photo {
+            width: 105px;
+            height: 105px;
+
+            margin:
+                0 auto 20px;
+
+            border-radius: 50%;
+
+            border:
+                4px solid
+                var(--pink-light);
+
+            outline:
+                2px solid
+                var(--pink);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f5d7d9,
+                    #fff0ec
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 43px;
+
+            overflow: hidden;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .family-card .role {
+            color: var(--red);
+
+            font-size: 13px;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 2px;
+        }
+
+        .family-card .role-id {
+            color: #9a7c7c;
+
+            font-size: 11px;
+
+            margin-bottom: 12px;
+        }
+
+        .family-card h3 {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            font-size: 24px;
+
+            color: var(--brown);
+
+            margin-bottom: 10px;
+        }
+
+        .family-card .japanese {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+            color: #685353;
+        }
+
+        .family-card .translation {
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            color: #806c6c;
+
+            margin-top: 7px;
+        }
+
+
+        /* =====================================================
+           FAMILY INTRODUCTION
+        ===================================================== */
+
+        .members {
+            background: #fdf5f0;
+        }
+
+        .member-grid {
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .member-box {
+            padding:
+                35px 25px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            box-shadow:
+                var(--shadow);
+
+            transition: 0.3s;
+        }
+
+        .member-box:hover {
+            transform:
+                translateY(-8px);
+        }
+
+        .member-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .member-box h3 {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            color:
+                var(--red-dark);
+
+            font-size: 24px;
+        }
+
+        .member-box .id-title {
+            color: var(--red);
+            font-size: 13px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .member-box .japanese {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+            color: #685353;
+        }
+
+        .member-box .translation {
+            font-size: 12px;
+
+            color: #806c6c;
+
+            line-height: 1.8;
+
+            margin-top: 8px;
+        }
+
+
+        /* =====================================================
+           FAMILY VALUES
+        ===================================================== */
+
+        .values {
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .value-card {
+            text-align: center;
+
+            padding:
+                35px 25px;
+
+            border:
+                1px solid
+                var(--pink-light);
+
+            border-radius: 15px;
+
+            background:
+                rgba(255,255,255,0.7);
+        }
+
+        .value-card .icon {
+            font-size: 35px;
+
+            color: var(--red);
+
+            margin-bottom: 15px;
+        }
+
+        .value-card h3 {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            margin-bottom: 4px;
+        }
+
+        .value-card .id-title {
+            color: var(--red);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .value-card .japanese {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            font-size: 13px;
+
+            color: #685353;
+
+            line-height: 1.8;
+        }
+
+        .value-card .translation {
+            font-size: 12px;
+
+            color: #806c6c;
+
+            line-height: 1.8;
+
+            margin-top: 8px;
+        }
+
+
+        /* =====================================================
+           PRESENTATION
+        ===================================================== */
+
+        .presentation {
+            background: #fffaf7;
+        }
+
+        .presentation-box {
+            max-width: 850px;
+
+            margin: auto;
+
+            padding: 45px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            box-shadow: var(--shadow);
+
+            text-align: center;
+        }
+
+        .presentation-box h3 {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            color: var(--red);
+
+            font-size: 27px;
+
+            margin-bottom: 5px;
+        }
+
+        .presentation-box .romaji {
+            margin-bottom: 5px;
+        }
+
+        .presentation-box .id-title {
+            color: #806c6c;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .presentation-box .japanese {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            color: #685353;
+
+            line-height: 2;
+
+            font-size: 15px;
+        }
+
+        .presentation-box .translation {
+            color: #806c6c;
+
+            line-height: 1.8;
+
+            font-size: 13px;
+
+            margin-top: 5px;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            padding:
+                60px 7%;
+
+            background:
+                var(--red-dark);
+
+            color: white;
+
+            text-align: center;
+        }
+
+        footer .footer-kanji {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            font-size: 45px;
+        }
+
+        footer .footer-id {
+            color: #f3dede;
+
+            font-size: 13px;
+
+            margin-top: 5px;
+        }
+
+        .footer-line {
+            width: 60px;
+            height: 2px;
+
+            background:
+                var(--gold);
+
+            margin:
+                20px auto;
+        }
+
+        footer .japanese {
+            font-family:
+                "Noto Serif JP",
+                serif;
+
+            color: #f3dede;
+        }
+
+        footer .translation {
+            color: #f3dede;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+
+        /* =====================================================
+           ANIMATION
+        ===================================================== */
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+                0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .member-grid,
+            .values {
+                grid-template-columns: 1fr;
+
+                max-width: 500px;
+            }
+
+            .generation {
+                flex-wrap: wrap;
+            }
+
+            .children-generation::before {
+                display: none;
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            section {
+                padding:
+                    75px 5%;
+            }
+
+            .generation {
+                flex-direction: column;
+
+                align-items: center;
+            }
+
+            .generation.parents::before {
+                display: none;
+            }
+
+            .generation-label {
+                position: static;
+
+                transform: none;
+
+                margin-bottom: 15px;
+            }
+
+            .family-card {
+                width:
+                    min(100%, 310px);
+            }
+
+            .hero h1 {
+                font-size: 52px;
+            }
+
+            .presentation-box {
+                padding:
+                    30px 20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         SAKURA
+    ====================================================== -->
+
+    <div id="sakura-container"></div>
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <nav>
+
+        <div class="logo">
+
+            家族
+
+            <small>
+                KAZOKU • KELUARGA
+            </small>
+
+        </div>
+
+
+        <ul>
+
+            <li>
+                <a href="#home">
+                    ホーム
+                </a>
+            </li>
+
+            <li>
+                <a href="#about">
+                    家族について
+                </a>
+            </li>
+
+            <li>
+                <a href="#tree">
+                    家系図
+                </a>
+            </li>
+
+            <li>
+                <a href="#members">
+                    家族紹介
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <header
+        class="hero"
+        id="home"
+    >
+
+        <div class="sun"></div>
+
+
+        <div class="hero-content">
+
+            <div class="hero-small">
+                私たちの大切な家族
+            </div>
+
+            <div class="romaji">
+                Watashitachi no taisetsu na kazoku
+            </div>
+
+            <div class="indonesia">
+                Keluarga kami yang tercinta
+            </div>
+
+
+            <h1>
+                家族の物語
+            </h1>
+
+            <div class="romaji">
+                Kazoku no monogatari
+            </div>
+
+            <div class="indonesia">
+                Kisah Keluarga
+            </div>
+
+
+            <div class="hero-description">
+
+                <br>
+
+                <span class="japanese">
+                    愛と絆でつながる、私たちの家族。
+                </span>
+
+                <div class="romaji">
+                    Ai to kizuna de tsunagaru,
+                    watashitachi no kazoku.
+                </div>
+
+                <div class="indonesia">
+                    Keluarga kami yang terhubung
+                    oleh cinta dan ikatan.
+                </div>
+
+            </div>
+
+
+            <a
+                href="#tree"
+                class="hero-button"
+            >
+
+                家系図を見る
+
+                <br>
+
+                <small>
+                    Lihat Silsilah Keluarga
+                </small>
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         ABOUT
+    ====================================================== -->
+
+    <section
+        class="intro"
+        id="about"
+    >
+
+        <div class="section-title reveal">
+
+            <div class="jp">
+                家族について
+            </div>
+
+            <div class="romaji">
+                Kazoku ni tsuite
+            </div>
+
+            <div class="id">
+                Tentang Keluarga
+            </div>
+
+        </div>
+
+
+        <div class="intro-box reveal">
+
+            <div class="kanji">
+                絆
+            </div>
+
+            <div class="meaning">
+                Kizuna — Ikatan Keluarga
+            </div>
+
+
+            <p class="japanese">
+                家族とは、ただ一緒に暮らす人たちではありません。
+            </p>
+
+            <p class="romaji">
+                Kazoku to wa,
+                tada issho ni kurasu hitotachi dewa arimasen.
+            </p>
+
+            <p class="translation">
+                Keluarga bukan hanya orang-orang yang tinggal bersama.
+            </p>
+
+
+            <br>
+
+
+            <p class="japanese">
+                喜びや悲しみを分かち合い、
+                お互いを支え合う大切な存在です。
+            </p>
+
+            <p class="romaji">
+                Yorokobi ya kanashimi o wakachiai,
+                otagai o sasaeau taisetsu na sonzai desu.
+            </p>
+
+            <p class="translation">
+                Keluarga adalah orang-orang penting yang
+                saling berbagi kebahagiaan, kesedihan,
+                dan saling mendukung.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FAMILY TREE
+    ====================================================== -->
+
+    <section id="tree">
+
+
+        <div class="section-title reveal">
+
+            <div class="jp">
+                家系図
+            </div>
+
+            <div class="romaji">
+                Kakeizu
+            </div>
+
+            <div class="id">
+                Silsilah Keluarga
+            </div>
+
+        </div>
+
+
+        <div class="family-tree">
+
+
+            <!-- =================================================
+                 GENERATION 1
+            ================================================== -->
+
+            <div class="generation reveal">
+
+
+                <div class="generation-label">
+
+                    <div class="jp">
+                        第一世代 — 祖父母
+                    </div>
+
+                    <div class="id">
+                        Generasi Pertama — Kakek & Nenek
+                    </div>
+
+                </div>
+
+
+                <!-- KAKEK -->
+
+                <div class="family-card">
+
+
+                    <div class="photo">
+                        👴
+                    </div>
+
+
+                    <div class="role">
+                        祖父
+                    </div>
+
+                    <div class="role-id">
+                        Sofu — Kakek
+                    </div>
+
+
+                    <h3>
+                        山田 太郎
+                    </h3>
+
+
+                    <p class="japanese">
+                        家族を温かく見守る、
+                        優しいおじいちゃん。
+                    </p>
+
+                    <p class="romaji">
+                        Kazoku o atatakaku mimamoru,
+                        yasashii ojiichan.
+                    </p>
+
+                    <p class="translation">
+                        Kakek yang baik dan selalu
+                        menjaga keluarganya.
+                    </p>
+
+                </div>
+
+
+                <!-- NENEK -->
+
+                <div class="family-card">
+
+
+                    <div class="photo">
+                        👵
+                    </div>
+
+
+                    <div class="role">
+                        祖母
+                    </div>
+
+                    <div class="role-id">
+                        Sobo — Nenek
+                    </div>
+
+
+                    <h3>
+                        山田 花子
+                    </h3>
+
+
+                    <p class="japanese">
+                        家族みんなに愛される、
+                        優しいおばあちゃん。
+                    </p>
+
+                    <p class="romaji">
+                        Kazoku minna ni aisareru,
+                        yasashii obaachan.
+                    </p>
+
+                    <p class="translation">
+                        Nenek yang penuh kasih dan
+                        disayangi seluruh keluarga.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 GENERATION 2
+            ================================================== -->
+
+            <div class="generation parents reveal">
+
+
+                <div class="generation-label">
+
+                    <div class="jp">
+                        第二世代 — 両親
+                    </div>
+
+                    <div class="id">
+                        Generasi Kedua — Ayah & Ibu
+                    </div>
+
+                </div>
+
+
+                <!-- AYAH -->
+
+                <div class="family-card">
+
+
+                    <div class="photo">
+                        👨
+                    </div>
+
+
+                    <div class="role">
+                        父
+                    </div>
+
+                    <div class="role-id">
+                        Chichi — Ayah
+                    </div>
+
+
+                    <h3>
+                        山田 健一
+                    </h3>
+
+
+                    <p class="japanese">
+                        家族を支える、
+                        頼りになるお父さん。
+                    </p>
+
+                    <p class="romaji">
+                        Kazoku o sasaeru,
+                        tayori ni naru otousan.
+                    </p>
+
+                    <p class="translation">
+                        Ayah yang dapat diandalkan
+                        dan selalu mendukung keluarga.
+                    </p>
+
+                </div>
+
+
+                <!-- IBU -->
+
+                <div class="family-card">
+
+
+                    <div class="photo">
+                        👩
+                    </div>
+
+
+                    <div class="role">
+                        母
+                    </div>
+
+                    <div class="role-id">
+                        Haha — Ibu
+                    </div>
+
+
+                    <h3>
+                        山田 美咲
+                    </h3>
+
+
+                    <p class="japanese">
+                        家族を優しく包み込む、
+                        温かいお母さん。
+                    </p>
+
+                    <p class="romaji">
+                        Kazoku o yasashiku tsutsumikomu,
+                        atatakai okaasan.
+                    </p>
+
+                    <p class="translation">
+                        Ibu yang penuh kasih
+                        dan selalu menghangatkan keluarga.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 GENERATION 3
+            ================================================== -->
+
+            <div
+                class="generation children-generation reveal"
+            >
+
+
+                <div class="generation-label">
+
+                    <div class="jp">
+                        第三世代 — 子どもたち
+                    </div>
+
+                    <div class="id">
+                        Generasi Ketiga — Anak-anak
+                    </div>
+
+                </div>
+
+
+                <!-- ANAK PEREMPUAN 1 -->
+
+                <div class="family-card">
+
+
+                    <div class="photo">
+                        👧
+                    </div>
+
+
+                    <div class="role">
+                        長女
+                    </div>
+
+                    <div class="role-id">
+                        Choujo — Anak Perempuan Pertama
+                    </div>
+
+
+                    <h3>
+                        山田 さくら
+                    </h3>
+
+
+                    <p class="japanese">
+                        明るくて優しい、
+                        家族思いのお姉ちゃん。
+                    </p>
+
+                    <p class="romaji">
+                        Akarukute yasashii,
+                        kazoku omoi no oneechan.
+                    </p>
+
+                    <p class="translation">
+                        Kakak perempuan yang ceria,
+                        baik, dan menyayangi keluarga.
+                    </p>
+
+                </div>
+
+
+                <!-- ANAK PEREMPUAN 2 -->
+
+                <div class="family-card">
+
+
+                    <div class="photo">
+                        👧
+                    </div>
+
+
+                    <div class="role">
+                        次女
+                    </div>
+
+                    <div class="role-id">
+                        Jijo — Anak Perempuan Kedua
+                    </div>
+
+
+                    <h3>
+                        山田 ひかり
+                    </h3>
+
+
+                    <p class="japanese">
+                        元気いっぱいで、
+                        笑顔が素敵な妹。
+                    </p>
+
+                    <p class="romaji">
+                        Genki ippai de,
+                        egao ga suteki na imouto.
+                    </p>
+
+                    <p class="translation">
+                        Adik perempuan yang ceria
+                        dan memiliki senyum yang indah.
+                    </p>
+
+                </div>
+
+
+                <!-- ANAK LAKI-LAKI -->
+
+                <div class="family-card">
+
+
+                    <div class="photo">
+                        👦
+                    </div>
+
+
+                    <div class="role">
+                        長男
+                    </div>
+
+                    <div class="role-id">
+                        Chounan — Anak Laki-laki
+                    </div>
+
+
+                    <h3>
+                        山田 翔
+                    </h3>
+
+
+                    <p class="japanese">
+                        家族を大切にする、
+                        元気な弟。
+                    </p>
+
+                    <p class="romaji">
+                        Kazoku o taisetsu ni suru,
+                        genki na otouto.
+                    </p>
+
+                    <p class="translation">
+                        Adik laki-laki yang ceria
+                        dan menyayangi keluarga.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FAMILY INTRODUCTION
+    ====================================================== -->
+
+    <section
+        class="members"
+        id="members"
+    >
+
+        <div class="section-title reveal">
+
+            <div class="jp">
+                家族紹介
+            </div>
+
+            <div class="romaji">
+                Kazoku Shoukai
+            </div>
+
+            <div class="id">
+                Perkenalan Anggota Keluarga
+            </div>
+
+        </div>
+
+
+        <div class="member-grid">
+
+
+            <!-- KAKEK NENEK -->
+
+            <div class="member-box reveal">
+
+                <div class="member-icon">
+                    👴👵
+                </div>
+
+                <h3>
+                    祖父母
+                </h3>
+
+                <div class="id-title">
+                    Kakek dan Nenek
+                </div>
+
+                <p class="japanese">
+                    家族の大切なルーツ。
+                    長い人生の経験と愛情を
+                    私たちに与えてくれます。
+                </p>
+
+                <p class="translation">
+                    Kakek dan nenek merupakan
+                    akar penting dalam keluarga
+                    yang memberikan pengalaman
+                    dan kasih sayang.
+                </p>
+
+            </div>
+
+
+            <!-- AYAH IBU -->
+
+            <div class="member-box reveal">
+
+                <div class="member-icon">
+                    👨‍👩‍👧‍👦
+                </div>
+
+                <h3>
+                    両親
+                </h3>
+
+                <div class="id-title">
+                    Ayah dan Ibu
+                </div>
+
+                <p class="japanese">
+                    家族を支え、毎日温かい愛情を
+                    与えてくれる大切な存在です。
+                </p>
+
+                <p class="translation">
+                    Ayah dan ibu adalah sosok penting
+                    yang selalu mendukung dan
+                    memberikan kasih sayang.
+                </p>
+
+            </div>
+
+
+            <!-- ANAK -->
+
+            <div class="member-box reveal">
+
+                <div class="member-icon">
+                    👧👧👦
+                </div>
+
+                <h3>
+                    子どもたち
+                </h3>
+
+                <div class="id-title">
+                    Tiga Anak
+                </div>
+
+                <p class="japanese">
+                    家族の未来をつくっていく、
+                    大切な三人の子どもたちです。
+                </p>
+
+                <p class="translation">
+                    Tiga anak yang menjadi bagian
+                    penting dari masa depan keluarga.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FAMILY VALUES
+    ====================================================== -->
+
+    <section>
+
+
+        <div class="section-title reveal">
+
+            <div class="jp">
+                家族の大切なもの
+            </div>
+
+            <div class="romaji">
+                Kazoku no taisetsu na mono
+            </div>
+
+            <div class="id">
+                Hal yang Berharga dalam Keluarga
+            </div>
+
+        </div>
+
+
+        <div class="values">
+
+
+            <!-- CINTA -->
+
+            <div class="value-card reveal">
+
+                <div class="icon">
+                    ♡
+                </div>
+
+                <h3>
+                    愛
+                </h3>
+
+                <div class="id-title">
+                    Cinta & Kasih Sayang
+                </div>
+
+                <p class="japanese">
+                    いつもお互いを思いやり、
+                    愛情を大切にします。
+                </p>
+
+                <p class="translation">
+                    Kami selalu peduli satu sama lain
+                    dan menghargai kasih sayang.
+                </p>
+
+            </div>
+
+
+            <!-- IKATAN -->
+
+            <div class="value-card reveal">
+
+                <div class="icon">
+                    絆
+                </div>
+
+                <h3>
+                    絆
+                </h3>
+
+                <div class="id-title">
+                    Ikatan Keluarga
+                </div>
+
+                <p class="japanese">
+                    どんな時でも支え合い、
+                    強い絆を大切にします。
+                </p>
+
+                <p class="translation">
+                    Kami saling mendukung
+                    dan menjaga ikatan keluarga.
+                </p>
+
+            </div>
+
+
+            <!-- SENYUM -->
+
+            <div class="value-card reveal">
+
+                <div class="icon">
+                    笑
+                </div>
+
+                <h3>
+                    笑顔
+                </h3>
+
+                <div class="id-title">
+                    Kebahagiaan & Senyuman
+                </div>
+
+                <p class="japanese">
+                    一緒に笑う時間を大切にし、
+                    幸せな思い出を作ります。
+                </p>
+
+                <p class="translation">
+                    Kami menghargai waktu bersama,
+                    tertawa, dan menciptakan kenangan indah.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PRESENTATION
+    ====================================================== -->
+
+    <section class="presentation">
+
+
+        <div class="section-title reveal">
+
+            <div class="jp">
+                発表
+            </div>
+
+            <div class="romaji">
+                Happyou
+            </div>
+
+            <div class="id">
+                Teks Presentasi
+            </div>
+
+        </div>
+
+
+        <div class="presentation-box reveal">
+
+
+            <h3>
+                私の家族を紹介します
+            </h3>
+
+            <div class="romaji">
+                Watashi no kazoku o shoukai shimasu.
+            </div>
+
+            <div class="id-title">
+                Saya akan memperkenalkan keluarga saya.
+            </div>
+
+
+            <p class="japanese">
+                私の家族は、祖父、祖母、父、母、
+                二人の娘、そして一人の息子がいます。
+            </p>
+
+            <p class="romaji">
+                Watashi no kazoku wa,
+                sofu, sobo, chichi, haha,
+                futari no musume,
+                soshite hitori no musuko ga imasu.
+            </p>
+
+            <p class="translation">
+                Keluarga saya terdiri dari kakek,
+                nenek, ayah, ibu, dua anak perempuan,
+                dan satu anak laki-laki.
+            </p>
+
+
+            <p class="japanese">
+                私たちはお互いを大切にして、
+                いつも助け合っています。
+            </p>
+
+            <p class="romaji">
+                Watashitachi wa otagai o taisetsu ni shite,
+                itsumo tasukeatte imasu.
+            </p>
+
+            <p class="translation">
+                Kami saling menyayangi,
+                menghargai, dan selalu membantu satu sama lain.
+            </p>
+
+
+            <p class="japanese">
+                家族と一緒に過ごす時間は、
+                私にとってとても大切です。
+            </p>
+
+            <p class="romaji">
+                Kazoku to issho ni sugosu jikan wa,
+                watashi ni totte totemo taisetsu desu.
+            </p>
+
+            <p class="translation">
+                Waktu yang saya habiskan bersama keluarga
+                sangat berharga bagi saya.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div class="footer-kanji">
+            家族
+        </div>
+
+        <div class="footer-id">
+            Kazoku — Keluarga
+        </div>
+
+        <div class="footer-line"></div>
+
+        <p class="japanese">
+            いつまでも一緒に、笑顔で。
+        </p>
+
+        <p class="romaji">
+            Itsu made mo issho ni, egao de.
+        </p>
+
+        <p class="translation">
+            Selalu bersama dengan senyuman.
+        </p>
+
+        <br>
+
+        <p>
+            © 2026 私たちの家族
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+
+        /* =========================================
+           SAKURA ANIMATION
+        ========================================== */
+
+        const sakuraContainer =
+            document.getElementById(
+                "sakura-container"
+            );
+
+        const sakuraSymbols = [
+            "🌸",
+            "❀",
+            "✿"
+        ];
+
+
+        function createSakura() {
+
+            const sakura =
+                document.createElement(
+                    "div"
+                );
+
+            sakura.classList.add(
+                "sakura"
+            );
+
+            sakura.innerHTML =
+                sakuraSymbols[
+                    Math.floor(
+                        Math.random() *
+                        sakuraSymbols.length
+                    )
+                ];
+
+            sakura.style.left =
+                Math.random() * 100 + "vw";
+
+            sakura.style.fontSize =
+                (
+                    Math.random() * 12
+                    + 12
+                ) + "px";
+
+            sakura.style.animationDuration =
+                (
+                    Math.random() * 5
+                    + 6
+                ) + "s";
+
+            sakura.style.animationDelay =
+                Math.random() * 3 + "s";
+
+            sakuraContainer.appendChild(
+                sakura
+            );
+
+
+            setTimeout(
+                () => {
+                    sakura.remove();
+                },
+                12000
+            );
+        }
+
+
+        setInterval(
+            createSakura,
+            500
+        );
+
+
+        /* =========================================
+           SCROLL REVEAL
+        ========================================== */
+
+        const revealElements =
+            document.querySelectorAll(
+                ".reveal"
+            );
+
+
+        const observer =
+            new IntersectionObserver(
+                (entries) => {
+
+                    entries.forEach(
+                        entry => {
+
+                            if (
+                                entry.isIntersecting
+                            ) {
+
+                                entry.target
+                                    .classList
+                                    .add(
+                                        "active"
+                                    );
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold: 0.15
+                }
+            );
+
+
+        revealElements.forEach(
+            element => {
+
+                observer.observe(
+                    element
+                );
+
+            }
+        );
+
+
+        /* =========================================
+           NAVBAR SHADOW
+        ========================================== */
+
+        const navbar =
+            document.querySelector(
+                "nav"
+            );
+
+
+        window.addEventListener(
+            "scroll",
+            () => {
+
+                if (
+                    window.scrollY > 50
+                ) {
+
+                    navbar.style.boxShadow =
+                        "0 5px 25px rgba(91,46,46,0.08)";
+
+                } else {
+
+                    navbar.style.boxShadow =
+                        "none";
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
